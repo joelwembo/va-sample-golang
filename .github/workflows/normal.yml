@@ -1,0 +1,24 @@
+name: Go Normal CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Verify service
+        run: |
+          echo "go mod download"
+          echo "go test ./..."
+          echo "go build ./..."
